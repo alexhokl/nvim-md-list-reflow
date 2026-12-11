@@ -14,8 +14,9 @@ M.operatorfunc = reflow.operatorfunc
 -- and returns "g@" (expression mappings must not change text). Neovim then
 -- calls the operatorfunc with '[ / '] set to the motion target or the visual
 -- selection.
+-- Neovim 0.13+ accepts Lua functions in 'operatorfunc' and 'formatexpr'.
 local function set_operatorfunc()
-	vim.o.operatorfunc = "v:lua.require'nvim-md-list-reflow'.operatorfunc"
+	vim.o.operatorfunc = reflow.operatorfunc
 	return "g@"
 end
 
@@ -49,7 +50,7 @@ local function attach(bufnr, opts)
 		vim.keymap.set("x", opts.keymap, set_operatorfunc, map_opts)
 	end
 	if opts.override_gq then
-		vim.bo[bufnr].formatexpr = "v:lua.require'nvim-md-list-reflow'.formatexpr()"
+		vim.bo[bufnr].formatexpr = M.formatexpr
 	end
 end
 

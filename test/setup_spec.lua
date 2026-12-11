@@ -79,7 +79,14 @@ t.describe('setup', function()
     setup({ override_gq = true })
     local md = new_buf('markdown')
     local txt = new_buf('text')
-    t.eq("v:lua.require'nvim-md-list-reflow'.formatexpr()", formatexpr(md))
+    -- A Lua function value reads back as itself only in Lua (RPC sees a
+    -- "<Lua ...>" placeholder), so compare it in the child.
+    t.eq(
+      true,
+      n.exec_lua(function(b)
+        return vim.bo[b].formatexpr == require('nvim-md-list-reflow').formatexpr
+      end, md)
+    )
     t.eq('', formatexpr(txt))
   end)
 

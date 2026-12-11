@@ -37,6 +37,10 @@ becomes (with `textwidth=40`)
 - A whole reflow is undone with a single `u`.
 - Strictly opt-in: no auto-setup. You must call `setup()` from your config.
 
+## Requirements
+
+- Neovim 0.13+ (Lua functions as option values)
+
 ## Installation
 
 ### lazy.nvim
